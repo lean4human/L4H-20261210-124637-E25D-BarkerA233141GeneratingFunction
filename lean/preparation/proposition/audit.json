@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one there is just the anchored row. At height zero the existential anchor fails and the count is zero.",
+      "clause": "array-domain-anchor-and-count",
+      "conclusion": "The filtered cardinality in Target.lean lines 26–28 counts exactly the assignments that pass the anchor and the legality clauses below.",
+      "definitions": "A is a function on Fin n × Fin 2 with values in Fin 6. The dimensions and the six natural-number labels agree with the heading.",
+      "dependencies": "The count uses the finite function space, the literal conjunction hardinA233141Legal and the cardinality of its filtered enumeration.",
+      "hypotheses": "For positive height the anchored row is the unique row of index zero and its column zero must carry label zero.",
+      "nonvacuity": "An array with every entry zero is legal at each positive height, since its edge sums are zero and its first-use implications are vacuous.",
+      "quantifiers": "For every positive integer height the count ranges over every assignment of labels to its n rows and two columns.",
+      "scope_and_credit": "The counted objects and positive-height indexing come from Hardin’s OEIS A233141 heading and OFFSET 1,1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For height one the single horizontal pair is tested. For height zero the row quantifier has an empty domain.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The universal same-row conjunct applies the complement prohibition to every horizontal edge.",
+      "definitions": "The bond predicate on Target.lean lines 5–6 adds the natural-number values of the entries and excludes five.",
+      "dependencies": "The argument uses hardinA233141Bond and the row and column coordinates of the array function.",
+      "hypotheses": "Each tested pair consists of the two existing cells in a single row, with both labels in the six-element alphabet.",
+      "nonvacuity": "The anchored row (0,0) passes and (0,5) fails this test, so the bond can distinguish assignments to an actual row.",
+      "quantifiers": "All rows are subject to the horizontal restriction, each with its unique pair of column indices zero and one.",
+      "scope_and_credit": "Horizontal adjacency and the forbidden complement five minus the present label come from Hardin’s sequence heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pair of distinct rows is tested in a one-row array. For any taller array the last row has no outgoing next-row constraint.",
+      "clause": "consecutive-row-bonds",
+      "conclusion": "All three listed pairs are subject to the sum-five prohibition, with exactly the antidiagonal orientation given by the frozen text.",
+      "definitions": "The Lean let-bound j is the next row. The three bonds test both columns vertically and the edge from upper right to lower left.",
+      "dependencies": "The conjunct uses finite row indices, the bound that constructs the next row and the same natural-label bond predicate as the row test.",
+      "hypotheses": "The strict bound on i+1 ensures the second row exists, matching the source’s adjacent rows in a two-column strip.",
+      "nonvacuity": "The test has actual adjacent rows starting at height two. For example, the antidiagonal endpoints 1 and 4 are forbidden.",
+      "quantifiers": "For each i in Fin n with i.val + 1 < n the three bonds are required for the pair of rows with indices i and i+1.",
+      "scope_and_credit": "Hardin’s heading provides the vertical and antidiagonal adjacency types. The fixed problem archive gives their two-column coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has rank zero and is anchored at zero. A rank-one cell cannot introduce 2, 3 or 4 because its only predecessor is zero.",
+      "clause": "earlier-one",
+      "conclusion": "The first implication enforces Hardin’s precedence for 1 through a strict inequality and a witness label equal to 1.",
+      "definitions": "The rank 2i+j orders the two columns left to right before advancing to the next row, and both witnesses are positions of the same array.",
+      "dependencies": "The order predicate depends on the finite array positions and their ranks. Its first witnesses may lie in the same row or an earlier row.",
+      "hypotheses": "The implication for 1 is triggered only by labels 2, 3 and 4. A label absent from the array creates no witness requirement.",
+      "nonvacuity": "A 1 at rank one can precede a 2 in the next row, while the sole earlier zero at rank zero cannot witness a 2 in the first row.",
+      "quantifiers": "For every position carrying 2, 3 or 4 there exists a position carrying 1 with strictly smaller row-major rank.",
+      "scope_and_credit": "The row-major requirement that 1 precede each used label among 2, 3 and 4 is explicit in Hardin’s heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When 3 is absent the earlier-2 condition is automatically satisfied. An earliest 3 still needs an earlier 2.",
+      "clause": "earlier-two",
+      "conclusion": "Each 3 has both an earlier 2 and an earlier 1 under the two rules, and labels can be omitted whenever the implications permit.",
+      "definitions": "The second implication uses the same rank 2i+j as the first. Its witness label is exactly 2.",
+      "dependencies": "This is the second implication in hardinA233141FirstUse, which hardinA233141Legal includes as its final conjunct.",
+      "hypotheses": "The condition is triggered by a 3. The preceding 1 condition continues to apply through the conjunction of implications.",
+      "nonvacuity": "The predicate tests real occurrences of 3. A preceding 1 with no preceding 2 does not provide the required witness.",
+      "quantifiers": "For every cell p carrying 3, the second implication supplies some cell q carrying 2 and lying strictly earlier.",
+      "scope_and_credit": "The requirement that 2 precede 3 in row-major order is part of Hardin’s definition of the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the unique empty assignment fails the anchor. At height one the rows (0,0) and (0,1) both pass all conditions.",
+      "clause": "degree-zero",
+      "conclusion": "Filtering at height zero produces an empty legal set, so the coefficient of X to degree zero is zero after the rational cast.",
+      "definitions": "At n=0 the row index type Fin 0 is empty and the existential anchor at row zero has no witness.",
+      "dependencies": "The count’s degree-zero value follows from the existential anchor at Target.lean line 16 and the filtered cardinality on line 28.",
+      "hypotheses": "The definition uses the same legal-array predicate at every natural height, including the boundary height zero.",
+      "nonvacuity": "The count being zero in degree zero leaves every positive degree governed by its actual finite array count.",
+      "quantifiers": "The positive-height specification corresponds to natural degrees with the extra degree-zero coefficient determined by the anchor.",
+      "scope_and_credit": "Hardin gives OFFSET 1,1. Extending by zero expresses that indexing in a formal series and agrees with Barker’s leading factor x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator and its inverse each have constant coefficient one, and the leading X in the numerator gives zero in degree zero.",
+      "clause": "rational-formal-inverse",
+      "conclusion": "The printed quotient means multiplication by the formal inverse of exactly the displayed product of factors.",
+      "definitions": "The three displayed factors have constant coefficient one, so their product has constant coefficient one in PowerSeries ℚ.",
+      "dependencies": "The rational type is fixed by the left-hand coefficient cast on line 32. The multiplicative inverse acts in that formal series ring.",
+      "hypotheses": "A rational formal power series with nonzero constant coefficient is invertible. The printed denominator satisfies this criterion.",
+      "nonvacuity": "The inverse is defined for this concrete denominator, so the fixed rational expression has a well-defined coefficient at every degree.",
+      "quantifiers": "The denominator is a fixed product in the series ring, and its inverse supplies coefficients in every natural degree.",
+      "scope_and_credit": "Barker’s empirical generating function supplies all three factors. The formal interpretation is explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero both sides have coefficient zero. The degree-one coefficient is two, consistent with the first published term.",
+      "clause": "generating-function-identity",
+      "conclusion": "The proposition is exactly the equality to X times the polynomial 2 − 34X + 93X² − 22X³ + X⁴ times the indicated inverse.",
+      "definitions": "The left series is PowerSeries.mk applied to the rational cast of the filtered count. X is the formal power series indeterminate.",
+      "dependencies": "The target uses the anchored count, the specified rational coefficients and formal power series arithmetic supplied by Mathlib.",
+      "hypotheses": "The counted arrays obey all source conditions, and the formal reciprocal exists by the denominator’s constant coefficient one.",
+      "nonvacuity": "In higher degrees the equality constrains actual positive-height counts, rather than only the displayed finite sequence data.",
+      "quantifiers": "Equality of formal series covers every coefficient, with the positive heights indexed by n and the zeroth coefficient fixed by the anchor.",
+      "scope_and_credit": "Colin Barker supplied this empirical generating function on 8 October 2018. TrureTuring’s pinned result establishes the full positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71c9c3d4a0b83696bb868d25f26586bec4c4e9f05718cdbe72e71be63d3e60be",
+  "repository": "lean4human/L4H-20261210-124637-E25D-BarkerA233141GeneratingFunction",
+  "reviewer_operation": "site-review-LQTaD1cifrpbSQV6TyU8bGKbHHLzlH2LLtb2s9M8d1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight rows jointly check the array count, anchor, every adjacency and precedence condition, degree zero, formal inversion and the full rational series identity. They cover the OEIS heading, OFFSET and Barker’s signed FORMULA line. The immediately preceding empirical recurrence is a separately printed relation on the same counts. The positive-degree initial data and the fixed constant coefficient relate it to the reviewed identity.",
+  "source_digest": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6",
+  "target_id": "proposition"
+}

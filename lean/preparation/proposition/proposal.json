@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a_n$ count the $n\\times2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ and with $0$ in the top left cell. Use row indices $0,\\ldots,n-1$ and column indices $0,1$. Require the following.",
+      "id": "array-domain-anchor-and-count",
+      "lean_fragment": "def hardinA233141Legal {n : ℕ} (A : Fin n × Fin 2 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two entries in a row may not sum to $5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "  (∀ i, hardinA233141Bond (A (i, 0)) (A (i, 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le i<n-1$, the same restriction applies to the vertical pairs $(i,0),(i+1,0)$ and $(i,1),(i+1,1)$ and to the antidiagonal pair $(i,1),(i+1,0)$.",
+      "id": "consecutive-row-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (h : i.val + 1 < n),\n    let j : Fin n := ⟨i.val + 1, h⟩\n    hardinA233141Bond (A (i, 0)) (A (j, 0)) ∧\n      hardinA233141Bond (A (i, 1)) (A (j, 1)) ∧\n      hardinA233141Bond (A (i, 1)) (A (j, 0))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order, with rank $2i+j$ at $(i,j)$, every occurrence of $2$, $3$, or $4$ has a strictly earlier $1$",
+      "id": "earlier-one",
+      "lean_fragment": "private def hardinA233141FirstUse {n : ℕ} (A : Fin n × Fin 2 → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, 2 * q.1.val + q.2.val < 2 * p.1.val + p.2.val ∧ A q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every occurrence of $3$ also has a strictly earlier $2$. A label can be absent.",
+      "id": "earlier-two",
+      "lean_fragment": "    (A p = 3 → ∃ q, 2 * q.1.val + q.2.val < 2 * p.1.val + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS count starts at height $1$. Set $a_0=0$, since a height-zero array has no top left cell.",
+      "id": "degree-zero",
+      "lean_fragment": "/-- The anchor excludes height zero. -/\nnoncomputable def hardinA233141Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 2 → Fin 6 => hardinA233141Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator has coefficient $1$ in degree zero, so the quotient uses formal power series inversion.",
+      "id": "rational-formal-inverse",
+      "lean_fragment": "      ((1 - X) * (1 - 18 * X + X ^ 2) * (1 - 6 * X + X ^ 2))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is Barker's proposed identity valid in $\\mathbb{Q}[[x]]$?\n\n$$\n\\sum_{n\\ge 1} a_n x^n\n= \\frac{x(2-34x+93x^2-22x^3+x^4)}{(1-x)(1-18x+x^2)(1-6x+x^2)}.\n$$",
+      "id": "generating-function-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (PowerSeries.mk fun n => (hardinA233141Count n : ℚ)) =\n    X * (2 - 34 * X + 93 * X ^ 2 - 22 * X ^ 3 + X ^ 4) *\n      ((1 - X) * (1 - 18 * X + X ^ 2) * (1 - 6 * X + X ^ 2))⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-125f5c72c45e06a611300299185155cbc05a8475",
+  "reading": {
+    "en": {
+      "contribution": "The source target represents the literal finite array count and the complete formal power series equality. It encodes the three inter-row bonds, the top-left anchor and both strict earlier-label conditions.",
+      "credit": "R. H. Hardin defined OEIS A233141 on 4 December 2013. Colin Barker supplied the empirical generating function on 8 October 2018. The fixed TrureTuring declaration HardinA233141.result proves the complete identity.",
+      "motivation": "The sequence A233141 counts a two-column strip under local complement restrictions and global row-major precedence. Barker’s rational expression, if valid for the full series, specifies the count at every positive height.",
+      "statement": "For each integer $n\\ge 1$, let $a_n$ count the $n\\times2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ and with $0$ in the top left cell. Use row indices $0,\\ldots,n-1$ and column indices $0,1$. Require the following.\n\n- The two entries in a row may not sum to $5$. For $0\\le i<n-1$, the same restriction applies to the vertical pairs $(i,0),(i+1,0)$ and $(i,1),(i+1,1)$ and to the antidiagonal pair $(i,1),(i+1,0)$.\n- In row-major order, with rank $2i+j$ at $(i,j)$, every occurrence of $2$, $3$, or $4$ has a strictly earlier $1$, and every occurrence of $3$ also has a strictly earlier $2$. A label can be absent.\n\nIs Barker's proposed identity valid in $\\mathbb{Q}[[x]]$?\n\n$$\n\\sum_{n\\ge 1} a_n x^n\n= \\frac{x(2-34x+93x^2-22x^3+x^4)}{(1-x)(1-18x+x^2)(1-6x+x^2)}.\n$$",
+      "title": "Barker’s generating-function conjecture for OEIS A233141"
+    },
+    "zh": {
+      "contribution": "冻结目标直接用有限集合刻画合法数组的个数，并表达全部次数上的形式幂级数等式。它包含左上角锚点、三类跨行相邻对和两项严格的先后约束。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 4 日定义数列，Colin Barker 于 2018 年 10 月 8 日给出经验生成函数。TrureTuring 的固定声明 HardinA233141.result 证明该完整等式。",
+      "motivation": "OEIS A233141 计数满足局部互补禁配和行优先先后规则的两列数组。Barker 给出的有理式若对整个形式幂级数成立，就决定每个正高度的计数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a_n$ 为满足下列规则的 $n\\times2$ 数组的个数。各元素取自 $\\{0,1,2,3,4,5\\}$，左上角为 $0$。行下标为 $0,\\ldots,n-1$，列下标为 $0,1$。\n\n- 每行的两个数之和不得为 $5$。对 $0\\le i<n-1$，竖直相邻的 $(i,0),(i+1,0)$ 与 $(i,1),(i+1,1)$，以及反对角线方向相邻的 $(i,1),(i+1,0)$，也都满足同样的限制。\n- 按行优先顺序扫描，位置 $(i,j)$ 的序号为 $2i+j$。每次出现 $2$、$3$ 或 $4$ 时，前面必须出现过 $1$。每次出现 $3$ 时，前面还必须出现过 $2$。允许某些数不出现。\n\nBarker 提出的等式在 $\\mathbb{Q}[[x]]$ 中是否成立？\n\n$$\n\\sum_{n\\ge 1} a_n x^n\n= \\frac{x(2-34x+93x^2-22x^3+x^4)}{(1-x)(1-18x+x^2)(1-6x+x^2)}.\n$$",
+      "title": "Barker 的 OEIS A233141 生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124637-E25D-BarkerA233141GeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "At height zero no array passes the anchor and both series have constant coefficient zero. At height one the horizontal bond and the precedence rules still apply.",
+    "correspondence": {
+      "conclusion": "The frozen proposition is Barker’s full rational generating-function equality in formal power series over the rational numbers.",
+      "correspondence": "The frozen English text and both decoded request locales agree on the arrays, labels, quantifiers, all adjacency types, strict witnesses, and every coefficient of the stated rational expression.",
+      "definitions": "Finite functions encode the six-label two-column arrays, and filtered cardinality supplies the rational series coefficients after casting.",
+      "hypotheses": "The positive-height count requires an anchored zero, four kinds of local edges in total and strict row-major precedence of the required labels.",
+      "reviewer": "site-review-LQTaD1cifrpbSQV6TyU8bGKbHHLzlH2LLtb2s9M8d1w",
+      "scope": "The source review covers the signed generating-function contribution for A233141 revision 8, at width two and with the published anchor, ordering and bond conventions.",
+      "source_statement": "OEIS A233141 gives the array definition in its heading, the first index in OFFSET 1,1, and Barker’s dated empirical generating function in FORMULA."
+    },
+    "dependencies": "The target uses the frozen literal predicates, finite enumeration, rational casts, and formal inversion of the denominator with constant coefficient one. The fixed proof citation is HardinA233141.result.",
+    "domains": "Positive integers index the published counts. Fin n × Fin 2 → Fin 6 represents the arrays for natural n, and formal series coefficients lie in ℚ.",
+    "nonvacuity": "At least the all-zero array is legal at each positive height. The recorded first count is two and the numerator and denominator both specify a nontrivial series.",
+    "preparer": "site-publication-125f5c72c45e06a611300299185155cbc05a8475",
+    "reviewer": "site-review-LQTaD1cifrpbSQV6TyU8bGKbHHLzlH2LLtb2s9M8d1w",
+    "source_sha256": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6",
+    "target_digest": "328c8a83d93c814cdf6d5adf899310259622626b8ffda2ded88e9077357f8420"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A233141, revision 8, FORMULA, the line headed “Empirical g.f.” and signed Colin Barker, Oct 08 2018. The heading defines the arrays and OFFSET is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the array count in OEIS A233141. Colin Barker proposed the empirical generating function on 8 October 2018. TrureTuring’s fixed Lean theorem HardinA233141.result proves that identity in every degree for the literal counts.",
+    "revision": "125f5c72c45e06a611300299185155cbc05a8475",
+    "sha256": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6"
+  },
+  "source_digest": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6",
+  "sources": {
+    "README.md": {
+      "sha256": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nprivate def hardinA233141Bond (a b : Fin 6) : Prop :=\n  a.val + b.val ≠ 5\n\nprivate def hardinA233141FirstUse {n : ℕ} (A : Fin n × Fin 2 → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, 2 * q.1.val + q.2.val < 2 * p.1.val + p.2.val ∧ A q = 1) ∧\n    (A p = 3 → ∃ q, 2 * q.1.val + q.2.val < 2 * p.1.val + p.2.val ∧ A q = 2)\n\n/-- Legal two-column arrays with the top left label fixed to zero. -/\ndef hardinA233141Legal {n : ℕ} (A : Fin n × Fin 2 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, hardinA233141Bond (A (i, 0)) (A (i, 1))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n),\n    let j : Fin n := ⟨i.val + 1, h⟩\n    hardinA233141Bond (A (i, 0)) (A (j, 0)) ∧\n      hardinA233141Bond (A (i, 1)) (A (j, 1)) ∧\n      hardinA233141Bond (A (i, 1)) (A (j, 0))) ∧\n  hardinA233141FirstUse A\n\n/-- The anchor excludes height zero. -/\nnoncomputable def hardinA233141Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 2 → Fin 6 => hardinA233141Legal A)).card\n\n/-- Barker's ordinary generating function in all degrees. -/\ndef wishpool_target_prop : Prop :=\n  (PowerSeries.mk fun n => (hardinA233141Count n : ℚ)) =\n    X * (2 - 34 * X + 93 * X ^ 2 - 22 * X ^ 3 + X ^ 4) *\n      ((1 - X) * (1 - 18 * X + X ^ 2) * (1 - 6 * X + X ^ 2))⁻¹\n",
+    "state": "preparing",
+    "target_digest": "328c8a83d93c814cdf6d5adf899310259622626b8ffda2ded88e9077357f8420"
+  },
+  "target_id": "proposition"
+}
