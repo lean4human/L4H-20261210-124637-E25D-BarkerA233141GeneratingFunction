@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124637-E25D-BarkerA233141GeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a_n$ count the $n\\times2$ arrays with entries in $\\{0,1,2,3,4,5\\}$ and with $0$ in the top left cell. Use row indices $0,\\ldots,n-1$ and column indices $0,1$. Require the following.\n\n- The two entries in a row may not sum to $5$. For $0\\le i<n-1$, the same restriction applies to the vertical pairs $(i,0),(i+1,0)$ and $(i,1),(i+1,1)$ and to the antidiagonal pair $(i,1),(i+1,0)$.\n- In row-major order, with rank $2i+j$ at $(i,j)$, every occurrence of $2$, $3$, or $4$ has a strictly earlier $1$, and every occurrence of $3$ also has a strictly earlier $2$. A label can be absent.\n\nIs Barker's proposed identity valid in $\\mathbb{Q}[[x]]$?\n\n$$\n\\sum_{n\\ge 1} a_n x^n\n= \\frac{x(2-34x+93x^2-22x^3+x^4)}{(1-x)(1-18x+x^2)(1-6x+x^2)}.\n$$",
+          "title": "Barker’s generating-function conjecture for OEIS A233141",
+          "value": "The rational generating function determines the number of admissible two-column arrays at every height and gives a fifth-order recurrence from height six onward."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a_n$ 为满足下列规则的 $n\\times2$ 数组的个数。各元素取自 $\\{0,1,2,3,4,5\\}$，左上角为 $0$。行下标为 $0,\\ldots,n-1$，列下标为 $0,1$。\n\n- 每行的两个数之和不得为 $5$。对 $0\\le i<n-1$，竖直相邻的 $(i,0),(i+1,0)$ 与 $(i,1),(i+1,1)$，以及反对角线方向相邻的 $(i,1),(i+1,0)$，也都满足同样的限制。\n- 按行优先顺序扫描，位置 $(i,j)$ 的序号为 $2i+j$。每次出现 $2$、$3$ 或 $4$ 时，前面必须出现过 $1$。每次出现 $3$ 时，前面还必须出现过 $2$。允许某些数不出现。\n\nBarker 提出的等式在 $\\mathbb{Q}[[x]]$ 中是否成立？\n\n$$\n\\sum_{n\\ge 1} a_n x^n\n= \\frac{x(2-34x+93x^2-22x^3+x^4)}{(1-x)(1-18x+x^2)(1-6x+x^2)}.\n$$",
+          "title": "Barker 的 OEIS A233141 生成函数猜想",
+          "value": "这个有理生成函数确定了每个高度的合法两列数组数，并给出从高度六起成立的五阶递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A233141, revision 8, FORMULA, the line headed “Empirical g.f.” and signed Colin Barker, Oct 08 2018. The heading defines the arrays and OFFSET is 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the array count in OEIS A233141. Colin Barker proposed the empirical generating function on 8 October 2018. TrureTuring’s fixed Lean theorem HardinA233141.result proves that identity in every degree for the literal counts.",
+        "revision": "125f5c72c45e06a611300299185155cbc05a8475",
+        "sha256": "360e28bcefb592b45c449d99b46bba516dee7b32a3b606d4a2af3035fd5befe6"
+      },
+      "state": "preparing",
+      "target_digest": "328c8a83d93c814cdf6d5adf899310259622626b8ffda2ded88e9077357f8420"
+    }
+  }
 }
