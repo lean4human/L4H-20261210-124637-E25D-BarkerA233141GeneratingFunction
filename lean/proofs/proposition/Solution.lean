@@ -8,7 +8,17 @@ theorem wishpool_solution : wishpool_target_prop := by
   have count_eq (n : ℕ) : hardinA233141Count n = HardinA233141.a n := by
     unfold hardinA233141Count HardinA233141.a
     refine congrArg Finset.card (Finset.ext fun A => ?_)
-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using
-      (Iff.rfl : hardinA233141Legal A ↔ HardinA233141.Legal A)
-  simpa only [wishpool_target_prop, count_eq, HardinA233141.a] using
-    HardinA233141.result
+    have legal_iff : hardinA233141Legal A ↔ HardinA233141.Legal A := Iff.rfl
+    constructor
+    · intro h
+      have legal : hardinA233141Legal A := (Finset.mem_filter.mp h).2
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ A, legal_iff.mp legal⟩
+    · intro h
+      have legal : HardinA233141.Legal A := (Finset.mem_filter.mp h).2
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ A, legal_iff.mpr legal⟩
+  unfold wishpool_target_prop
+  calc
+    _ = PowerSeries.mk (fun n => (HardinA233141.a n : ℚ)) := by
+      refine congrArg PowerSeries.mk (funext fun n => ?_)
+      exact congrArg (fun k : ℕ => (k : ℚ)) (count_eq n)
+    _ = _ := HardinA233141.result
